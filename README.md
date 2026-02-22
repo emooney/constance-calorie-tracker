@@ -7,8 +7,9 @@ Telegram-first calorie and activity tracker that logs to Google Sheets and answe
 - **Telegram bot** for natural text, slash commands, and meal photos
 - **OpenAI-powered calorie estimation** for both text descriptions and images
 - **Exercise parser** that estimates calories burned using MET values + your weight
-- **Google Sheets backend** with tabs for food, exercise, weights, and settings
-- **Weekly progress reports** comparing actual vs. target calorie deficit
+- **Google Sheets backend** with tabs for food, exercise, weights, settings, and now weight goals!
+- **Set weight goals directly from Telegram** (e.g. "Set my weight goal to 180 lbs")
+- **Weekly progress reports** comparing actual vs. target calorie deficit, and now including your progress toward your goal weight
 
 ## Project Structure
 
@@ -52,10 +53,10 @@ Notes:
 | --- | ------- |
 | `FoodLog` | Timestamp, EntryType, Description, Calories, Confidence, Notes, ImageFileId |
 | `ExerciseLog` | Timestamp, Description, CaloriesBurned, DistanceMiles, DurationMinutes, SourceText |
-| `Weights` | Timestamp, WeightLbs |
+| `Weights` | Timestamp, WeightLbs, HeightInches, Birthdate |
 | `Settings` | Key, Value |
 
-The bot auto-creates headers if they’re missing.
+The bot auto-creates headers if they’re missing. **Your weight goal is set from Telegram and stored as `weight_goal_lbs` in the Settings tab.**
 
 ## Running Locally
 
@@ -81,6 +82,6 @@ That starts long-polling. Deployments can run the same entrypoint via systemd, D
 - Add voice input pathway (Telegram voice → Whisper → text).
 - Persist images to cloud storage for later re-analysis.
 - Integrate Nutritionix/USDA API for more deterministic calorie lookups.
-- Add `/setgoal` to change weekly loss targets from chat.
+- Smart weight goal coaching and time-to-goal in `/status`.
 
 Contributions welcome once the GitHub repo is live!
